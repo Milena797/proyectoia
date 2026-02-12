@@ -1,0 +1,106 @@
+/* Style.css - Estilos personalizados para apariencia profesional */
+:root{
+	--brand-primary: #0b6e6f; /* richer teal for financial feel */
+	--brand-dark: #054d4d;
+	--bg: #f3f7fb;
+	--card-bg: #ffffff;
+	--muted: #6c757d;
+	--success: #198754;
+	--danger: #dc3545;
+	--glass: rgba(255,255,255,0.7);
+}
+
+html,body{
+	height:100%;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	color: #17202a;
+	font-size:16px; /* base font larger for readability */
+	line-height:1.5;
+	background-color: var(--bg);
+	/* Subtle repeating financial-icon pattern (SVG embedded) */
+	background-image:
+		linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.45)),
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><text x='8' y='28' font-size='26' opacity='0.08'>💰</text><text x='72' y='68' font-size='26' opacity='0.08'>🏦</text><text x='130' y='130' font-size='26' opacity='0.08'>📈</text><text x='20' y='150' font-size='26' opacity='0.08'>💳</text></svg>");
+	background-repeat: repeat;
+	background-size: 200px 200px;
+	background-blend-mode: overlay;
+}
+
+/* Navbar */
+.navbar-brand{ font-weight:800; letter-spacing:0.4px; font-size:1.25rem; }
+.navbar{ box-shadow: 0 6px 20px rgba(3,46,46,0.06); }
+
+/* Container */
+.container{ max-width:1100px; }
+
+/* Cards */
+.card{
+	border: none;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card-bg));
+	box-shadow: 0 8px 26px rgba(12,36,44,0.06);
+}
+.card .card-body h6{ font-weight:700; color:var(--brand-dark); font-size:0.98rem; }
+
+/* Summary numbers */
+h4 { margin:0; font-size:1.25rem; }
+.lead, h5, h4 { color: #0f2b2b; }
+.text-success{ color: var(--success) !important; font-weight:700; }
+.text-danger{ color: var(--danger) !important; font-weight:700; }
+
+/* Forms */
+.form-control, .form-select{
+	border-radius: 10px;
+	box-shadow: none;
+	border: 1px solid rgba(16,24,40,0.08);
+	padding: 0.65rem 0.75rem; /* larger touch targets */
+	font-size: 1rem;
+}
+.form-control:focus, .form-select:focus{ box-shadow: 0 6px 18px rgba(11,110,109,0.08); border-color: var(--brand-primary); }
+
+/* Buttons */
+.btn-primary{ background: linear-gradient(180deg,var(--brand-primary),var(--brand-dark)); border:none; border-radius:10px; padding:0.6rem 1rem; font-weight:700; }
+.btn-outline-secondary{ border-radius:10px; padding:0.55rem 0.9rem; }
+.btn-success{ border-radius:10px; padding:0.6rem 1rem; }
+
+/* Movements list */
+#movList > div{ padding:14px 10px; border-radius:8px; margin-bottom:10px; background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(250,250,250,0.7)); }
+
+/* Small helpers */
+.small-muted{ color:var(--muted); font-size:0.95rem; }
+
+/* Footer */
+footer{ color:var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width:767px){
+	.container{ padding-left:12px; padding-right:12px; }
+	.navbar-brand{ font-size:1.05rem; }
+}
+
+/* Tables (if needed) */
+table{ border-collapse:collapse; width:100%; }
+table thead th{ background: rgba(11,110,109,0.06); color:var(--brand-dark); font-weight:600; }
+
+/* Hero logos (login entry) */
+.hero-logos{
+	display:flex;
+	gap:18px;
+	justify-content:center;
+	align-items:center;
+	padding:12px 18px;
+	border-radius:12px;
+	background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(250,250,250,0.82));
+	box-shadow: 0 6px 18px rgba(12,36,44,0.04);
+	backdrop-filter: blur(6px);
+	animation: fadeInUp 550ms ease both;
+}
+.logo-item{ display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--brand-dark); font-weight:600; font-size:0.85rem; }
+.logo-item svg{ border-radius:8px; box-shadow: 0 4px 12px rgba(12,36,44,0.06); }
+.logo-item small{ color:var(--muted); font-weight:600; font-size:0.78rem; }
+
+@keyframes fadeInUp{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform: translateY(0); } }
+
+/* Alerts */
+.text-danger{ font-weight:600; }
+
